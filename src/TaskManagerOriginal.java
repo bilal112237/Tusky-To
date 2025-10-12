@@ -14,6 +14,8 @@ import java.util.Locale;
 
 public class TaskManagerOriginal {
 
+    static TaskManagerOriginal app = new TaskManagerOriginal();
+
     public static void main(String[] args) {
         SwingUtilities.invokeLater(TaskManagerOriginal::createUI);
     }
@@ -65,8 +67,8 @@ public class TaskManagerOriginal {
         table.setBackground(Color.WHITE);
 
         // Load and scale the icons
-        ImageIcon checkIcon = new ImageIcon("tusky-check.png");
-        ImageIcon uncheckIcon = new ImageIcon("tusky-uncheck.png");
+        ImageIcon checkIcon = new ImageIcon(app.getClass().getResource("/resources/images/tusky-check.png"));
+        ImageIcon uncheckIcon = new ImageIcon(app.getClass().getResource("/resources/images/tusky-uncheck.png"));
 
         Image checkedImg = checkIcon.getImage().getScaledInstance(18, 18, Image.SCALE_SMOOTH);
         Image uncheckedImg = uncheckIcon.getImage().getScaledInstance(18, 18, Image.SCALE_SMOOTH);
@@ -142,7 +144,7 @@ public class TaskManagerOriginal {
         frame.setLocationRelativeTo(null);
 
         //Import initializers
-        ImageIcon tuskyIcon = new ImageIcon("Group-8.png");
+        ImageIcon tuskyIcon = new ImageIcon(app.getClass().getResource("/resources/images/Group-8.png"));
 
         Color navy = new Color(0, 38, 77);
         Color white = Color.WHITE;
@@ -180,7 +182,7 @@ public class TaskManagerOriginal {
         gbc.gridy = 1;
         mainPanel.add(dateLabel, gbc);
 
-        ImageIcon Icon = new ImageIcon("calendar.png");
+        ImageIcon Icon = new ImageIcon(app.getClass().getResource("/resources/images/calendar.png"));
         Image scaledImg = Icon.getImage().getScaledInstance(19,19,Image.SCALE_SMOOTH);
         ImageIcon calendar = new ImageIcon(scaledImg);
 
@@ -247,13 +249,12 @@ public class TaskManagerOriginal {
                 JOptionPane.showMessageDialog(frame, "Task and Date cannot be empty!");
                 return;
             }
-
             SimpleDateFormat sdf = new SimpleDateFormat("dd MMM yyyy", Locale.ENGLISH);
             String formattedDate = sdf.format(dueDate);
 
             model.addRow(new Object[]{ false, task, formattedDate,dueTime });
 
-            try (FileWriter fw = new FileWriter("tasks.csv", true)) {
+            try (FileWriter fw = new FileWriter("resources/tasks.csv", true)) {
                 fw.append("false").append(",").append(task).append(",").append(formattedDate).append(",").append(dueTime).append("\n");
             } catch (IOException ex) {
                 ex.printStackTrace();
